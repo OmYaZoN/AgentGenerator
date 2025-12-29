@@ -1,0 +1,21 @@
+AgentGenerator/
+│
+├── app.py                          # Main Streamlit application entry point
+├── openrouter_client.py            # OpenRouter API client
+├── requirements.txt                # Python dependencies
+├── README.md                       # Project documentation
+│
+└── core/                           # Core application modules
+    ├── __init__.py
+    ├── code_generator.py          # Code generation logic
+    ├── framework_selector.py      # Framework selection (LangChain/LangGraph)
+    ├── graph.py                    # LangGraph workflow definition
+    ├── models.py                   # Data models and schemas
+    ├── pipeline.py                 # Processing pipeline
+    ├── project_planner.py          # Project structure planning
+    ├── prompt_analyzer.py          # Prompt analysis and intent extraction
+    ├── sanitizer.py                # Code sanitization utilities
+    ├── state.py                    # Application state management
+    ├── validator.py                # Validation logic
+    └── zip_builder.py              # ZIP file generation
+

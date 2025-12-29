@@ -1,0 +1,28 @@
+AgentGenerator/
+│
+├── app.py                          # Main application entry point
+├── openrouter_client.py            # OpenRouter API client
+├── requirements.txt                # Python dependencies
+├── README.md                       # Project documentation
+├── PROJECT_STRUCTURE.txt           # Project structure documentation
+│
+├── core/                           # Core functionality modules
+│   ├── __init__.py
+│   ├── code_generator.py          # Code generation logic
+│   ├── fixer.py                   # Code fixing utilities
+│   ├── framework_selector.py      # Framework selection logic
+│   ├── graph.py                   # Graph operations
+│   ├── models.py                  # Data models
+│   ├── pipeline.py                # Main processing pipeline
+│   ├── project_planner.py         # Project planning logic
+│   ├── prompt_analyzer.py         # Prompt analysis
+│   ├── sanitizer.py               # Data sanitization
+│   ├── state.py                   # State management
+│   ├── tester.py                  # Testing utilities
+│   ├── validator.py               # Validation logic
+│   └── zip_builder.py             # ZIP file generation
+│
+└── utils/                          # Utility modules
+    ├── __init__.py
+    └── logger.py                  # Logging utilities
+

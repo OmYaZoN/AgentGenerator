@@ -1,16 +1,30 @@
+import re
+
 def sanitize_code(code: str) -> str:
+    # 1. Remove markdown code fences
+    code = re.sub(r"```(?:python)?", "", code)
+    code = code.replace("```", "")
+
     lines = code.splitlines()
     seen_imports = set()
     cleaned = []
 
     for line in lines:
-        if line.startswith("import ") or line.startswith("from "):
-            if "merge_" in line:
+        stripped = line.strip()
+
+        # Skip empty markdown artifacts
+        if stripped in {"", "python"}:
+            cleaned.append(line)
+            continue
+
+        # Remove internal / merge imports
+        if stripped.startswith(("import ", "from ")):
+            if "merge_" in stripped:
                 continue
-            if line not in seen_imports:
-                seen_imports.add(line)
-                cleaned.append(line)
+            if stripped not in seen_imports:
+                seen_imports.add(stripped)
+                cleaned.append(stripped)
         else:
             cleaned.append(line)
 
-    return "\n".join(cleaned)
+    return "\n".join(cleaned).strip() + "\n"

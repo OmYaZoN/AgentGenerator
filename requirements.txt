@@ -1,3 +1,5 @@
 streamlit
+openai
+langgraph
 requests
 python-dotenv

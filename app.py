@@ -1,39 +1,29 @@
 import streamlit as st
-from core.pipeline import run_pipeline
+from core.graph import build_graph
 
-st.set_page_config(page_title="Agent Generator", layout="centered")
+st.set_page_config(page_title="Agent Generator")
 
 st.title("🧠 Agent Generator")
-st.write("Describe your agent in 5–6 lines and get a deployable project ZIP.")
 
-user_prompt = st.text_area(
-    "Agent description",
+prompt = st.text_area(
+    "Describe the agent you want",
     height=180,
-    placeholder="Example: Create a research agent that reads articles and summarizes them."
+    placeholder="A helpful research assistant that summarizes text"
 )
 
 if st.button("Generate Agent"):
-    if not user_prompt.strip():
+    if not prompt.strip():
         st.warning("Please enter a description.")
     else:
-        progress_bar = st.progress(0)
-        status_text = st.empty()
+        with st.spinner("Generating agent..."):
+            graph = build_graph()
+            result = graph.invoke({"user_prompt": prompt})
 
-        def progress_callback(progress, message):
-            progress_bar.progress(progress)
-            status_text.text(message)
+        st.success("Agent generated")
 
-        zip_path = run_pipeline(
-            user_prompt,
-            progress_callback=progress_callback
+        st.download_button(
+            "⬇ Download Agent Project",
+            data=result["zip_bytes"],
+            file_name="agent_project.zip",
+            mime="application/zip",
         )
-
-        status_text.text("✅ Agent project ready!")
-
-        with open(zip_path, "rb") as f:
-            st.download_button(
-                "⬇ Download Agent Project",
-                f,
-                file_name="agent_project.zip",
-                mime="application/zip"
-            )
