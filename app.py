@@ -32,8 +32,8 @@ if st.button("Generate Agent"):
 
         with open(zip_path, "rb") as f:
             st.download_button(
-                label="⬇ Download Agent Project",
-                data=f,
+                "⬇ Download Agent Project",
+                f,
                 file_name="agent_project.zip",
                 mime="application/zip"
             )

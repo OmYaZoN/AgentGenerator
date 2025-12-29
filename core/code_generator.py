@@ -1,5 +1,6 @@
 import os
 from core.models import call_llm
+from core.sanitizer import sanitize_code
 
 CODER_MODEL = "kwaipilot/kat-coder-pro:free"
 
@@ -10,6 +11,8 @@ def generate_code(plan: dict, base_dir: str) -> str:
 
     for file_name in plan["files"]:
         content = generate_file(file_name, plan)
+        content = sanitize_code(content)
+
         with open(os.path.join(project_dir, file_name), "w") as f:
             f.write(content)
 
@@ -18,18 +21,39 @@ def generate_code(plan: dict, base_dir: str) -> str:
 
 def generate_file(file_name: str, plan: dict) -> str:
     if file_name == "requirements.txt":
-        return "langchain\nlanggraph\nrequests\n"
+        return "\n".join(plan["dependencies"]) + "\n"
 
-    prompt = f"""
-Generate `{file_name}` for an AI agent project.
+    if file_name == "README.md":
+        return f"""# Generated Agent
 
-Framework: {plan['framework']}
-Agent description: {plan['description']}
+## Description
+{plan['description']}
 
-Rules:
-- Python only
-- Minimal, clean code
-- No explanations
+## Setup Instructions
+
+### 1. Create virtual environment
+python -m venv venv
+source venv/bin/activate
+
+### 2. Install dependencies
+pip install -r requirements.txt
+
+### 3. Run the agent
+python app.py
+
+## Requirements
+- Python 3.10+
 """
 
-    return call_llm(prompt, model=CODER_MODEL)
+    prompt = f"""
+Generate `{file_name}` for an AI agent.
+
+Framework: {plan['framework']}
+Rules:
+- Use only public APIs
+- No merge_* imports
+- No duplicate imports
+- Clean minimal Python code
+"""
+
+    return call_llm(prompt, CODER_MODEL)

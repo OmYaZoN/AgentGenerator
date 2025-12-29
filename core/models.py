@@ -21,9 +21,7 @@ def call_llm(prompt: str, model: str, temperature: float = 0.2) -> str:
 
     payload = {
         "model": model,
-        "messages": [
-            {"role": "user", "content": prompt}
-        ],
+        "messages": [{"role": "user", "content": prompt}],
         "temperature": temperature
     }
 
@@ -33,8 +31,5 @@ def call_llm(prompt: str, model: str, temperature: float = 0.2) -> str:
         json=payload,
         timeout=60
     )
-
     response.raise_for_status()
-    data = response.json()
-
-    return data["choices"][0]["message"]["content"]
+    return response.json()["choices"][0]["message"]["content"]
