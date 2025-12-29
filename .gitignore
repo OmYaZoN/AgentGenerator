@@ -1,5 +1,17 @@
-venv/
+# Python
 __pycache__/
 *.pyc
+*.pyo
+*.pyd
 .env
+.venv/
+venv/
+
+# Streamlit
+.streamlit/
+
+# OS
 .DS_Store
+
+# ZIP outputs
+*.zip
